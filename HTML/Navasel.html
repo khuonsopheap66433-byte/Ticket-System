@@ -1,0 +1,65 @@
+<div class="dashboard-container">
+        
+        <header class="header">
+            <div class="brand-title">NAVASEAL TICKET</div>
+            <div class="time-badge">
+                <div class="date-text" id="live-date">04-06-2026</div>
+                <div class="time-text" id="live-time">01:02:50</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            
+            <section style="display: flex; flex-direction: column; width: 100%;">
+                <div class="now-calling-card">
+                    <div class="calling-label">Now Calling</div>
+                    <div class="current-number" id="current-number-display">10</div>
+                    <div class="khmer-main-text" id="current-task-display">ដោះស្រាយបញ្ហាគណនី</div>
+                    <div class="status-badge-large">Approved / <span>ដល់លេខ</span></div>
+                </div>
+                
+                <div class="control-panel">
+                    <button class="btn btn-recall" onclick="recallNumber()">ហៅឡើងវិញ (Recall)</button>
+                    <button class="btn btn-next" onclick="nextTicket()">លេខបន្ទាប់ (Next Ticket)</button>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                
+                <div class="pending-card">
+                    <span class="pending-label">Pending Tickets</span>
+                    <span class="pending-count" id="pending-count-display">3</span>
+                </div>
+
+                <div class="recent-tickets-card">
+                    <h2 class="recent-title">Recent Tickets</h2>
+                    <div class="ticket-list" id="recent-ticket-list">
+                        
+                        <div class="ticket-row">
+                            <span class="ticket-id">09</span>
+                            <span class="ticket-desc">បើកគណនី</span>
+                            <span class="status-badge-small">Approved</span>
+                        </div>
+                        <div class="ticket-row">
+                            <span class="ticket-id">08</span>
+                            <span class="ticket-desc">ដកប្រាក់</span>
+                            <span class="status-badge-small">Approved</span>
+                        </div>
+                        <div class="ticket-row">
+                            <span class="ticket-id">07</span>
+                            <span class="ticket-desc">ដោះស្រាយបញ្ហាគណនី</span>
+                            <span class="status-badge-small">Approved</span>
+                        </div>
+                        <div class="ticket-row">
+                            <span class="ticket-id">06</span>
+                            <span class="ticket-desc">បើកគណនី</span>
+                            <span class="status-badge-small">Approved</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </aside>
+        </main>
+
+    </div>

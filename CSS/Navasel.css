@@ -1,0 +1,321 @@
+* {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Khmer OS Battambang', 'Siemreap', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 1200px; /* បង្កើនទំហំធំបន្តិចដើម្បីឱ្យធូលាយ */
+            background-color: #f7f9fc;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        /* --- HEADER SECTION --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            padding: 16px 32px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+        }
+
+        .brand-title {
+            color: #0b1a30;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .time-badge {
+            text-align: right;
+        }
+
+        .date-text {
+            font-size: 11px;
+            color: #7a8b9e;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .time-text {
+            color: #2563eb;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- MAIN CONTENT GRID --- */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr; /* កែសមាមាត្រឱ្យខាងស្តាំធំជាងមុនបន្តិច */
+            gap: 24px;
+        }
+
+        /* --- LEFT COLUMN: NOW CALLING --- */
+        .now-calling-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 40px;
+            min-height: 480px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+        }
+
+        .now-calling-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 180px;
+            height: 180px;
+            background-color: #e0ebff;
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        .now-calling-card * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .calling-label {
+            color: #64748b;
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .current-number {
+            color: #2563eb;
+            font-size: 110px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .pulse-animation {
+            transform: scale(1.15);
+            color: #ef4444; 
+        }
+
+        .khmer-main-text {
+            color: #1e293b;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .status-badge-large {
+            background-color: #e6f7ed;
+            color: #16a34a;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 10px 24px;
+            border-radius: 30px;
+        }
+
+        .status-badge-large span {
+            color: #16a34a;
+            font-weight: 500;
+        }
+
+        /* --- CONTROLS BUTTONS --- */
+        .control-panel {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            white-space: nowrap; /* ការពារកុំឱ្យអក្សរក្នុងប៊ូតុងធ្លាក់ជួរ */
+        }
+
+        .btn-next {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-next:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-recall {
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-recall:hover {
+            background-color: #f8fafc;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        /* --- RIGHT COLUMN: SIDEBAR --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 320px; /* កំណត់ទំហំទទឹងតូចបំផុត ដើម្បីកុំឱ្យវាប្រកៀកគ្នាពេក */
+        }
+
+        /* Pending Box */
+        .pending-card {
+            background-color: #fff3e6;
+            border: 1px solid #ffe5cc;
+            border-radius: 20px;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pending-label {
+            color: #b45309;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .pending-count {
+            color: #ea580c;
+            font-size: 42px;
+            font-weight: 800;
+        }
+
+        /* Recent Tickets List */
+        .recent-tickets-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 24px;
+            flex-grow: 1;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recent-title {
+            color: #0f172a;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .ticket-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 420px;
+            overflow-y: auto;
+            overflow-x: hidden; /* បិទលុប Scrollbar ទទឹងផ្តេកចេញ */
+            padding-right: 4px;
+        }
+
+        /* បង្កើត Scrollbar បញ្ឈរឱ្យមើលទៅស្រឡះស្អាតជាងមុន */
+        .ticket-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .ticket-list::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .ticket-row {
+            display: flex; /* ប្តូរពី grid មក flex វិញដើម្បីងាយស្រួលរៀបគម្លាត */
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background-color: #ffffff;
+            border: 1px solid #f1f5f9;
+            gap: 10px;
+            animation: fadeIn 0.4s ease;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ticket-id {
+            color: #1d4ed8;
+            font-size: 18px;
+            font-weight: 800;
+            min-width: 30px;
+        }
+
+        .ticket-desc {
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+            flex-grow: 1;
+            text-align: left;
+            padding-left: 5px;
+            white-space: nowrap; /* ការពារកុំឱ្យធ្លាក់ជួរ */
+            overflow: hidden;
+            text-overflow: ellipsis; /* បង្ហាញសញ្ញាចុចៗ... បើសិនជាអក្សរវែងពេក */
+        }
+
+        .status-badge-small {
+            background-color: #e6f7ed;
+            color: #15803d;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Responsive Design (សម្រាប់អេក្រង់ទូរស័ព្ទ ឬ iPad) */
+        @media (max-width: 850px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                min-width: 100%;
+            }
+            .now-calling-card {
+                min-height: auto;
+                padding: 40px 20px;
+            }
+        }
+    

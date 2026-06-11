@@ -1,0 +1,221 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Kantumruy Pro', sans-serif;
+}
+
+body {
+    background-color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.main-app-wrapper {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Layout Container */
+.container {
+    width: 100%;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    border: 1px solid #f1f5f9;
+}
+
+/* ម៉ូតប៊ូតុងប្ដូរ Tab បែប Segmented Control */
+.top-bar-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 25px;
+}
+
+.tab-segment-control {
+    display: flex;
+    background: #f1f5f9;
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    gap: 6px;
+}
+
+.nav-btn {
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    background-color: transparent;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-btn i {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.nav-btn:hover { color: #0f172a; }
+.nav-btn:hover i { transform: scale(1.1); }
+
+.nav-btn.active {
+    background-color: #ffffff;
+    color: #0284c7;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #f1f5f9;
+    margin-bottom: 35px;
+}
+
+/* Animation ពេលប្ដូរផ្ទាំង Tab */
+.tab-content {
+    display: none;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 30px;
+}
+
+.header h2 { font-size: 26px; color: #0f172a; font-weight: 700; }
+.header span { font-size: 14px; color: #64748b; }
+
+/* Grid Cards Layout */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 30px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #0284c7;
+    box-shadow: 0 12px 25px rgba(2, 132, 199, 0.08);
+}
+
+.khmer-text { color: #0f172a; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.sub-text { color: #64748b; font-size: 13px; }
+
+.arrow-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-end;
+    color: #475569;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.card:hover .arrow-btn { background-color: #0284c7; color: #ffffff; }
+
+/* ==========================================
+   UI PRINT MODAL & RECEIPT STYLES
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+.modal-container {
+    background: #ffffff; padding: 30px; border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); max-width: 400px; width: 100%;
+    animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.ticket-receipt {
+    background: #ffffff; border: 1px dashed #cbd5e1;
+    padding: 24px; border-radius: 12px; text-align: center; color: #334155;
+}
+
+.receipt-header h3 { font-size: 16px; font-weight: 700; color: #0f172a; }
+.receipt-header p { font-size: 12px; color: #64748b; margin-top: 4px; }
+.receipt-divider { border-top: 1px dashed #94a3b8; margin: 16px 0; }
+.receipt-body h1 { font-size: 36px; font-weight: 800; color: #0284c7; margin-bottom: 10px; }
+.receipt-service { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px; }
+.receipt-details p { font-size: 13px; color: #64748b; margin: 4px 0; }
+.receipt-footer { font-size: 12px; color: #64748b; }
+.receipt-footer .thank-you { font-weight: 700; margin-top: 4px; color: #0f172a; }
+
+.modal-actions { display: flex; gap: 12px; margin-top: 24px; }
+.btn-cancel {
+    flex: 1; padding: 12px; border: 1px solid #e2e8f0;
+    background: #f8fafc; color: #64748b; border-radius: 12px;
+    font-weight: 600; cursor: pointer;
+}
+.btn-print-now {
+    flex: 2; padding: 12px; border: none;
+    background: #0284c7; color: #ffffff; border-radius: 12px;
+    font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+}
+
+/* បញ្ជាការ Print កាត់យកតែសន្លឹកសំបុត្រ Receipt */
+@media print {
+    body * { visibility: hidden; }
+    #printModal, #printModal *, #ticket-receipt, #ticket-receipt * { visibility: visible; }
+    #printModal { position: absolute; left: 0; top: 0; width: 100%; background: none; }
+    .modal-actions { display: none; }
+    .ticket-receipt { border: none; padding: 0; margin: 0; width: 100%; }
+}
+
+/* Responsive */
+@media (max-width: 992px) { .grid-container { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+    .grid-container { grid-template-columns: 1fr; }
+    .header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
